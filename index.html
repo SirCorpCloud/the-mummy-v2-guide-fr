@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE MUMMY V2 — Guide technique</title>
+  <meta name="description" content="Guide en français de THE MUMMY V2 : mesure et correction de loudness.">
+  <style>
+    :root{
+      --bg:#18120a; --bg2:#211a0e; --panel:#2a2212; --panel2:#332915;
+      --gold:#d9a441; --gold2:#f0c96a; --papyrus:#f4e7bf; --muted:#b9aa84;
+      --bronze:#a66e22; --line:rgba(217,164,65,.28);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --max:1120px; --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--papyrus);
+      font:16px/1.7 Georgia,"Times New Roman",serif;
+      background:
+        radial-gradient(1200px 500px at 50% -10%, #4a3616 0%, transparent 70%),
+        linear-gradient(180deg,#1d160b 0%, #120e08 100%);
+    }
+    a{color:var(--gold2)}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
+    header{
+      padding:56px 0 28px; border-bottom:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(217,164,65,.08), transparent 60%);
+    }
+    .eyebrow{
+      color:var(--gold); letter-spacing:.18em; text-transform:uppercase;
+      font:700 12px/1.2 "Helvetica Neue",Arial,sans-serif; margin:0 0 14px;
+    }
+    h1,h2,h3{line-height:1.15; margin:0 0 14px; color:var(--gold)}
+    h1{font-size:clamp(38px,6vw,72px); letter-spacing:.02em}
+    .subtitle{font-size:clamp(18px,2.4vw,28px); color:var(--papyrus); margin:0 0 10px}
+    .lead{max-width:860px; color:var(--muted); font-size:18px; margin:18px 0 0}
+    .meta{
+      display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:26px;
+      color:var(--muted); font:13px/1.5 "Helvetica Neue",Arial,sans-serif;
+    }
+    .meta span{padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:rgba(42,34,18,.55)}
+    nav.toc{
+      margin:28px 0 0; padding:18px 20px; background:rgba(42,34,18,.55);
+      border:1px solid var(--line); border-radius:var(--radius);
+    }
+    nav.toc b{display:block; margin-bottom:8px; color:var(--gold); font:700 13px/1.4 "Helvetica Neue",Arial,sans-serif; letter-spacing:.06em; text-transform:uppercase}
+    nav.toc ul{margin:0; padding-left:20px; columns:2; column-gap:28px}
+    nav.toc li{margin:6px 0}
+    @media (max-width:760px){nav.toc ul{columns:1}}
+    main{padding:18px 0 60px}
+    section{padding:34px 0; border-bottom:1px solid var(--line)}
+    section:last-child{border-bottom:0}
+    p{margin:0 0 14px}
+    .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:18px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--bg2));
+      border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{font-size:20px}
+    ul,ol{margin:10px 0 0 0; padding-left:22px}
+    li{margin:8px 0}
+    .note{
+      margin-top:18px; padding:16px 18px; border-left:4px solid var(--gold);
+      background:rgba(217,164,65,.08); color:var(--papyrus); border-radius:0 10px 10px 0;
+    }
+    figure{
+      margin:22px 0 0; background:#100d07; border:1px solid var(--line);
+      border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    }
+    figure img{display:block; width:100%; height:auto; background:#100d07}
+    figcaption{
+      padding:14px 16px; color:var(--muted); font:14px/1.65 "Helvetica Neue",Arial,sans-serif;
+      border-top:1px solid var(--line); background:rgba(42,34,18,.72);
+    }
+    figcaption b{color:var(--gold2)}
+    .shot-small{max-width:520px}
+    table{
+      width:100%; border-collapse:collapse; margin-top:16px; font:15px/1.6 "Helvetica Neue",Arial,sans-serif;
+      background:rgba(42,34,18,.45); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    }
+    th,td{padding:12px 14px; vertical-align:top; border-bottom:1px solid var(--line); text-align:left}
+    th{color:#fff3d2; background:rgba(166,110,34,.35); font-weight:700}
+    tr:last-child td{border-bottom:0}
+    .k{color:var(--gold2); font-weight:700}
+    .pill{
+      display:inline-block; padding:2px 9px; border-radius:999px;
+      background:rgba(217,164,65,.12); border:1px solid var(--line); color:var(--gold2);
+      font:700 12px/1.6 "Helvetica Neue",Arial,sans-serif;
+    }
+    footer{
+      padding:28px 0 44px; color:var(--muted);
+      font:13px/1.7 "Helvetica Neue",Arial,sans-serif;
+    }
+    .foot{
+      border-top:1px solid var(--line); padding-top:22px;
+      display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Guide d’utilisation — français</p>
+      <h1>THE MUMMY V2</h1>
+      <p class="subtitle">Mesure et correction de loudness — guide technique</p>
+      <p class="lead">
+        THE MUMMY V2 est une application macOS dédiée à la mesure et à la correction du niveau sonore perçu
+        (loudness) de programmes audio. Elle sert à vérifier qu’un fichier respecte une cible de diffusion
+        ou de streaming, puis à produire une version corrigée prête à être livrée.
+      </p>
+      <div class="meta">
+        <span>Plateforme : macOS</span>
+        <span>Entrées : fichier audio/vidéo embarqué ou pistes mono</span>
+        <span>Sortie : WAV 24 bits corrigé</span>
+        <span>Référence : EBU R128 / ITU-R BS.1770-4</span>
+      </div>
+      <nav class="toc" aria-label="Sommaire">
+        <b>Sommaire</b>
+        <ul>
+          <li><a href="#role">À quoi sert l’application</a></li>
+          <li><a href="#indicateurs">Ce que l’application mesure</a></li>
+          <li><a href="#interface">Lecture de l’interface</a></li>
+          <li><a href="#workflow">Workflow recommandé</a></li>
+          <li><a href="#discret">Mode pistes séparées (2.0 / 5.1)</a></li>
+          <li><a href="#correction">Comment la correction se comporte</a></li>
+          <li><a href="#sortie">Sortie, rapport et sécurité des fichiers</a></li>
+          <li><a href="#limites">Limites connues</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <section id="role">
+      <h2>1. À quoi sert l’application</h2>
+      <p>
+        L’application analyse un programme sonore, affiche ses niveaux réels, les compare à une cible,
+        puis applique une correction si nécessaire. L’objectif est d’obtenir un rendu conforme aux
+        pratiques de diffusion (télévision, streaming, podcast, plateformes vidéo) sans changer le
+        caractère général du programme.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Ce qu’elle fait</h3>
+          <ul>
+            <li>Mesure le loudness intégré, les crêtes réelles et la dynamique perçue.</li>
+            <li>Compare la source à un preset cible ou à des valeurs personnalisées.</li>
+            <li>Génère un nouveau fichier corrigé, puis re-mesure ce résultat.</li>
+            <li>Affiche un statut clair : conforme ou à corriger, avec le détail des passes.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ce qu’elle ne fait pas</h3>
+          <ul>
+            <li>Elle ne remplace pas un montage, un mixage ou une restauration audio.</li>
+            <li>Elle ne modifie pas le fichier source : le résultat est écrit dans un fichier séparé.</li>
+            <li>Elle ne « devine » pas un contenu manquant (canal absent, piste mal routée, etc.).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <b>Principe clé :</b> l’application sépare toujours trois états — <span class="k">SOURCE</span> (ce qui entre),
+        <span class="k">TARGET</span> (ce qui est demandé) et <span class="k">PROCESS</span> (ce qui a réellement été produit).
+        La source mesurée n’est jamais écrasée par le résultat.
+      </div>
+    </section>
+
+    <section id="indicateurs">
+      <h2>2. Ce que l’application mesure</h2>
+      <p>Les mesures sont exprimées selon les grandeurs standard utilisées en broadcast/streaming.</p>
+      <table>
+        <thead>
+          <tr><th>Indicateur</th><th>Signification pratique</th><th>Lecture</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">Integrated (LKFS/LUFS)</td>
+            <td>Niveau sonore perçu global sur l’ensemble du programme. C’est la valeur principale de conformité.</td>
+            <td>Doit se rapprocher de la cible (ex. −24 LUFS, −23 LUFS, −16 LUFS selon le preset).</td>
+          </tr>
+          <tr>
+            <td class="k">TP Max (dBTP)</td>
+            <td>Crête vraie (true peak). Sert à éviter les dépassements inter-échantillons après encodage.</td>
+            <td>Doit rester en dessous du plafond cible (ex. −2 dBTP ou −1 dBTP).</td>
+          </tr>
+          <tr>
+            <td class="k">LRA Max</td>
+            <td>Plage de loudness : écart entre passages doux et passages forts.</td>
+            <td>Une valeur trop haute indique une dynamique large, parfois pénalisante pour certaines diffusions.</td>
+          </tr>
+          <tr>
+            <td class="k">M/S Max (LKFS)</td>
+            <td>Niveaux momentané (M) et court terme (S), utiles pour repérer les pics de loudness locaux.</td>
+            <td>Permet de borner les remontées trop fortes, même si le loudness intégré est correct.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Les valeurs hors tolérance sont signalées visuellement. La tolérance d’intégration est serrée
+        (±0,5 LU par défaut), et la vérification finale se fait sur le fichier corrigé lui-même.
+      </p>
+    </section>
+
+    <section id="interface">
+      <h2>3. Lecture de l’interface</h2>
+      <p>
+        L’écran principal regroupe la mesure, la cible, les options et le statut dans une seule vue.
+        La capture ci-dessous montre un cas 2.0 après correction.
+      </p>
+
+      <figure>
+        <img src="images/01_meter.jpg" alt="Interface principale de THE MUMMY V2 montrant les colonnes SOURCE, PROCESS et TARGET" width="1600" height="493" loading="lazy">
+        <figcaption>
+          <b>Figure 1 — Mètre principal.</b> À gauche <b>SOURCE</b> (mesure d’entrée), au centre <b>PROCESS</b>
+          (résultat corrigé re-mesuré), à droite <b>TARGET</b> (cibles demandées). Les boutons <b>Limit</b>,
+          <b>Int</b>, <b>LRA</b> et <b>M/S</b> activent ou désactivent les contraintes à respecter.
+          Le sélecteur de standard (ITU-R BS.1770-4) et le mode de source (Embedded / Discrete 2.0 / Discrete 5.1)
+          sont accessibles dans la même fenêtre.
+        </figcaption>
+      </figure>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Commandes principales</h3>
+          <ul>
+            <li><b>File</b> : choisir la source à traiter.</li>
+            <li><b>Analyze / MEASURE</b> : mesurer sans modifier.</li>
+            <li><b>Correct / AWAKEN</b> : lancer la correction puis vérifier le fichier produit.</li>
+            <li><b>TARGET PRESET</b> : charger une cible prête à l’emploi (ou passer en mode personnalisé).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Colonnes de mesure</h3>
+          <ul>
+            <li><b>SOURCE</b> : valeurs mesurées sur le fichier d’origine.</li>
+            <li><b>PROCESS</b> : valeurs mesurées sur le fichier corrigé.</li>
+            <li><b>TARGET</b> : plafonds/cible à atteindre.</li>
+            <li>Le bouton de copie permet de reporter une mesure source vers la cible pour travailler en relatif.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="shot-small">
+        <img src="images/02_options.jpg" alt="Panneau Options de THE MUMMY V2" width="810" height="750" loading="lazy">
+        <figcaption>
+          <b>Figure 2 — Options.</b> Réglages complémentaires : limiteur de crête, mode de mesure « Dialog gated »,
+          export du journal, ambiance sonore de l’interface, routage affiché et nombre de décimales.
+          Les options sont présentées de façon directe pour éviter les configurations ambiguës.
+        </figcaption>
+      </figure>
+    </section>
+    <section id="workflow">
+      <h2>4. Workflow recommandé</h2>
+      <ol>
+        <li><b>Choisir la cible.</b> Sélectionner un preset (EBU R128, ATSC A/85, Netflix, YouTube, Apple Podcasts, etc.) ou saisir une cible personnalisée.</li>
+        <li><b>Charger la source.</b> En mode <i>Embedded</i>, sélectionner un fichier audio/vidéo. En mode <i>Discrete</i>, assigner une piste mono par canal.</li>
+        <li><b>Mesurer.</b> Lancer <b>Analyze / MEASURE</b> pour lire l’état réel du programme avant toute modification.</li>
+        <li><b>Activer les contraintes utiles.</b> <i>Limit</i> pour le plafond de crête, <i>Int</i> pour le loudness intégré, <i>LRA</i> et/ou <i>M/S</i> selon le besoin de maîtrise dynamique.</li>
+        <li><b>Corriger.</b> Lancer <b>Correct / AWAKEN</b>. L’application calcule un rendu corrigé, l’écrit en WAV 24 bits, puis le re-mesure.</li>
+        <li><b>Valider.</b> Contrôler que la colonne <b>PROCESS</b> est conforme et que le statut indique <b>PASS</b>. Le journal conserve le détail de la passe.</li>
+      </ol>
+      <div class="note">
+        <b>Bon réflexe :</b> si la source est déjà conforme, la correction n’a pas vocation à la dégrader.
+        Le log indique le gain appliqué et les valeurs mesurées après rendu.
+      </div>
+    </section>
+
+    <section id="discret">
+      <h2>5. Mode pistes séparées (2.0 / 5.1)</h2>
+      <p>
+        En plus des fichiers avec audio embarqué, l’application accepte des pistes mono séparées.
+        C’est utile quand un export livre un fichier par canal (L, R, C, LFE, Ls, Rs).
+      </p>
+
+      <figure>
+        <img src="images/03_discrete51.jpg" alt="Affectation des canaux 5.1 dans THE MUMMY V2" width="1600" height="380" loading="lazy">
+        <figcaption>
+          <b>Figure 3 — Affectation 5.1.</b> Chaque emplacement de canal reçoit explicitement le fichier mono
+          correspondant. L’ordre affiché (L / R / C / LFE / Ls / Rs) est l’ordre de travail utilisé pour la
+          mesure comme pour la correction, ce qui évite les routages ambigus.
+        </figcaption>
+      </figure>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Règles de routage</h3>
+          <ul>
+            <li>Chaque canal doit être assigné avant de lancer la correction.</li>
+            <li>Une piste manquante bloque volontairement le traitement, avec un message explicite.</li>
+            <li>Le même routage est utilisé pour l’analyse et pour le rendu final.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Garantie fonctionnelle</h3>
+          <ul>
+            <li>Pas de permutation silencieuse des canaux.</li>
+            <li>Pas d’inversion de phase introduite par l’application.</li>
+            <li>Le fichier corrigé conserve le layout attendu (stéréo ou 5.1).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="correction">
+      <h2>6. Comment la correction se comporte</h2>
+      <p>
+        L’application vise un résultat conforme et contrôlé. Elle privilégie des ajustements mesurables
+        et vérifiables plutôt qu’un traitement opaque. Le détail d’implémentation interne n’a pas besoin
+        d’être connu pour utiliser l’outil correctement ; ce qui compte est le comportement observable.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Comportement observable</h3>
+          <ul>
+            <li>Ajuste le niveau global pour atteindre la cible intégrée.</li>
+            <li>Respecte un plafond de crête vraie lorsque la limite est active.</li>
+            <li>Peut réduire la dynamique excessive quand l’option de plage est activée.</li>
+            <li>Peut contenir les maxima momentané/court terme si la contrainte M/S est active.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Vérification systématique</h3>
+          <ul>
+            <li>Chaque rendu est re-mesuré après écriture.</li>
+            <li>Le résultat affiché en <b>PROCESS</b> provient de cette re-mesure.</li>
+            <li>Le statut final indique la conformité par rapport aux cibles activées.</li>
+            <li>En cas d’écart résiduel, l’application l’expose clairement dans le log.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">
+        La correction agit sur le niveau et la dynamique de façon mesurée. Elle n’a pas pour but de
+        « recréer » un mix : l’intention artistique et l’équilibre interne du programme restent la priorité.
+      </p>
+    </section>
+
+    <section id="sortie">
+      <h2>7. Sortie, rapport et sécurité des fichiers</h2>
+
+      <figure>
+        <img src="images/04_status.jpg" alt="Journal de statut de THE MUMMY V2 après correction" width="1600" height="297" loading="lazy">
+        <figcaption>
+          <b>Figure 4 — Statut / journal.</b> Le log résume la source, la cible, la passe de correction
+          et la mesure de sortie. La ligne <b>✓ PASS</b> confirme que le fichier rendu respecte les contraintes actives.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>Élément</th><th>Comportement</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">Fichier de sortie</td>
+            <td>WAV 24 bits nommé à partir de la source avec le suffixe <span class="pill">_corrected</span>.</td>
+          </tr>
+          <tr>
+            <td class="k">Fichier source</td>
+            <td>Jamais modifié ni écrasé.</td>
+          </tr>
+          <tr>
+            <td class="k">Collisions de nom</td>
+            <td>Si un nom existe déjà, l’application crée une variante numérotée (<span class="pill">_2</span>, <span class="pill">_3</span>, …).</td>
+          </tr>
+          <tr>
+            <td class="k">Format</td>
+            <td>La fréquence d’échantillonnage et le layout de canaux du programme sont conservés.</td>
+          </tr>
+          <tr>
+            <td class="k">Journal</td>
+            <td>Un log texte horodaté peut être exporté dans <span class="pill">~/Documents/The Mummy Loudness Meter/Logs/</span>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="limites">
+      <h2>8. Limites connues</h2>
+      <ul>
+        <li><b>Audio embarqué :</b> le mode Embedded traite le premier flux audio du fichier.</li>
+        <li><b>Mode discret :</b> prévu pour des pistes mono correctement fournies ; il ne fait pas de bass management ni de filtrage LFE.</li>
+        <li><b>Mesure « Dialog gated » :</b> il s’agit d’une approximation pratique centrée sur la voix ; la crête vraie reste évaluée sur le signal complet.</li>
+        <li><b>Cibles extrêmes :</b> les valeurs hors plages autorisées sont refusées avec un message explicite plutôt qu’appliquées silencieusement.</li>
+        <li><b>Vérification humaine :</b> une écoute de contrôle reste recommandée, surtout sur programmes sensibles (musique dense, voix très dynamiques, mix 5.1 complexe).</li>
+      </ul>
+      <div class="note">
+        Ce guide décrit volontairement le comportement fonctionnel de l’outil (ce qu’il mesure, ce qu’il garantit,
+        ce qu’il produit) sans exposer ses mécanismes internes d’implémentation.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <div>
+        <b style="color:var(--gold)">THE MUMMY V2</b> — Guide technique (FR)<br>
+        Propriété d’Alexandre Ronald Bideaud.
+      </div>
+      <div>
+        Document statique autonome — consultable en ligne sans dépendre d’un Mac local.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
